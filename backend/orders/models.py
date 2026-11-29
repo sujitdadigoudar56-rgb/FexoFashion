@@ -103,6 +103,9 @@ class Order(models.Model):
     is_finalized = models.BooleanField(default=False, db_default=True)
 
     notes = models.TextField(blank=True)
+    # Browser details for the Meta Conversions API (orders/meta_capi.py), kept
+    # only from checkout until the Purchase event is queued.
+    meta_context = models.JSONField(null=True, blank=True, editable=False)
 
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)

@@ -15,7 +15,7 @@ from django.utils import timezone
 from cart.models import Cart
 from products.models import ProductVariant
 
-from . import razorpay
+from . import meta_capi, razorpay
 from .models import Order, OrderItem
 
 log = logging.getLogger(__name__)
@@ -37,7 +37,7 @@ def check_stock(items):
 
 
 @transaction.atomic
-def create_order(*, user, cart, items, totals, shipping, billing, notes, payment_method):
+def create_order(*, user, cart, items, totals, shipping, billing, notes, payment_method, meta_context=None):
     check_stock(items)
     order = Order.objects.create(
         user=user,
@@ -53,6 +53,7 @@ def create_order(*, user, cart, items, totals, shipping, billing, notes, payment
         payment_status='pending',
         is_finalized=False,
         notes=notes,
+        meta_context=meta_context,
     )
     for item in items:
         OrderItem.objects.create(
@@ -92,8 +93,12 @@ def finalize_order(order):
             cart.coupon = None
             cart.save(update_fields=['coupon'])
 
+    # Report the sale to Meta once: the stored context is cleared as it's queued.
+    if order.meta_context is not None:
+        meta_capi.queue_purchase(order, order.meta_context)
+        order.meta_context = None
     order.is_finalized = True
-    order.save(update_fields=['is_finalized', 'updated_at'])
+    order.save(update_fields=['is_finalized', 'meta_context', 'updated_at'])
     return order
 
 

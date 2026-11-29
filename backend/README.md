@@ -8,7 +8,7 @@ Django + Django REST Framework backend for the FEXO storefront
 ## What's included
 
 - **9 Django apps**: `core`, `accounts`, `categories`, `products`, `cart`, `orders`, `wishlist`, `website`, `dashboard` (staff admin API)
-- **REST API** (`/api/...`, DRF + Token authentication + `django-cors-headers`): products with filters (category/collection/color/size/price/search/sort) + pagination, categories/collections, server-persisted cart (authenticated), coupon-aware checkout with GST + shipping calculation, Cash on Delivery orders, wishlist, product reviews & ratings, "Complete the Look"/related products
+- **REST API** (`/api/...`, DRF + Token authentication + `django-cors-headers`): products with filters (category/collection/color/size/price/search/sort) + pagination, categories/collections, server-persisted cart (guests and signed-in customers), coupon-aware checkout with GST + shipping calculation, Cash on Delivery orders, wishlist, product reviews & ratings, "Complete the Look"/related products
 - **Accounts API**: register, login/logout (token), password reset (console email backend, link points at the frontend's confirm page), profile, order history, multi-address book
 - **Content API**: journal/blog, FAQ, testimonials, Instagram gallery block, newsletter signup, contact form, site settings
 - **Site name and tagline ("Live in Fashion") are admin-editable** — go to the admin app → Site settings, exposed to the frontend via `GET /api/site-settings/`.
@@ -30,7 +30,7 @@ This is a strong, fully-working foundation — not the entire 20+ app spec in on
 - Invoice PDF generation
 - Sitemap.xml / robots.txt / schema.org markup
 - Real 360°-viewer image sets (seed data ships plain placeholder photography — see below)
-- Guest (unauthenticated) cart — cart/wishlist/orders are all authenticated-only in this API; there's no anonymous-session cart the way a fully server-rendered app would have
+- Guest checkout — guests can fill a bag (see `cart/services.py`), but wishlist, checkout and orders require signing in
 
 ## Frontend
 

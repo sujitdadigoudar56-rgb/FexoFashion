@@ -13,7 +13,7 @@ class OrderItemSerializer(serializers.ModelSerializer):
     class Meta:
         model = OrderItem
         fields = [
-            'product_slug', 'product_name', 'product_image', 'color',
+            'product_slug', 'product_name', 'product_image', 'variant', 'color',
             'unit_price', 'quantity', 'size', 'line_total',
         ]
 

@@ -61,6 +61,15 @@ RAZORPAY_KEY_ID = os.environ.get('RAZORPAY_KEY_ID', '')
 RAZORPAY_KEY_SECRET = os.environ.get('RAZORPAY_KEY_SECRET', '')
 RAZORPAY_WEBHOOK_SECRET = os.environ.get('RAZORPAY_WEBHOOK_SECRET', '')
 
+# Meta Conversions API (orders/meta_capi.py): server-side Purchase events. Off
+# while the access token is empty. The pixel ID is public (the storefront ships
+# it); the token is a secret. Set the test code only while checking events in
+# Events Manager -> Test events.
+META_PIXEL_ID = os.environ.get('META_PIXEL_ID', '1453071039774908')
+META_CAPI_ACCESS_TOKEN = os.environ.get('META_CAPI_ACCESS_TOKEN', '')
+META_GRAPH_VERSION = os.environ.get('META_GRAPH_VERSION', 'v21.0')
+META_CAPI_TEST_EVENT_CODE = os.environ.get('META_CAPI_TEST_EVENT_CODE', '')
+
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/

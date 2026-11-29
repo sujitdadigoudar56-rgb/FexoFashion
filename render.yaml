@@ -54,6 +54,9 @@ services:
         value: "5432"
       - key: DB_SSLMODE
         value: require
+      # Meta Conversions API token (see backend/.env.example); blank = off.
+      - key: META_CAPI_ACCESS_TOKEN
+        sync: false
       - key: WEB_CONCURRENCY
         value: "3"
     disk:

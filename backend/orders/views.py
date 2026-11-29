@@ -10,7 +10,7 @@ from rest_framework.views import APIView
 from accounts.models import Address
 from cart.models import Cart
 
-from . import razorpay, services
+from . import meta_capi, razorpay, services
 from .models import Order
 from .serializers import CheckoutSerializer, OrderSerializer, PaymentVerifySerializer
 
@@ -26,7 +26,7 @@ def _order_response(order, request, extra=None, code=status.HTTP_200_OK):
 
 class CheckoutAPIView(APIView):
     """POST /api/orders/checkout/
-    { shipping_address, billing_address, notes, item_ids?, payment_method }
+    { shipping_address, billing_address, notes, item_ids?, payment_method, fbp?, fbc? }
 
     payment_method "razorpay": creates the order awaiting payment
     and a Razorpay order; responds with `razorpay` checkout details. Stock,
@@ -64,6 +64,7 @@ class CheckoutAPIView(APIView):
             order = services.create_order(
                 user=request.user, cart=cart, items=items, totals=cart.totals(items),
                 shipping=shipping, billing=billing, notes=data.get('notes', ''), payment_method=method,
+                meta_context=meta_capi.browser_context(request),
             )
         except services.CheckoutError as exc:
             return Response({'detail': str(exc)}, status=status.HTTP_400_BAD_REQUEST)

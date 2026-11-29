@@ -2,7 +2,21 @@ from rest_framework import serializers
 
 from products.models import Product
 
-from .models import Cart, CartItem
+from .models import Cart, CartItem, compute_totals
+
+
+def empty_cart_data():
+    """What CartSerializer would return for an empty bag, for a guest who has
+    none stored yet."""
+    totals = compute_totals([])
+    item_count = totals.pop('item_count')
+    return {
+        'id': 0,
+        'items': [],
+        **totals,
+        'coupon_code': None,
+        'selection': {**totals, 'item_count': item_count, 'item_ids': []},
+    }
 
 
 def parse_item_ids(value):
