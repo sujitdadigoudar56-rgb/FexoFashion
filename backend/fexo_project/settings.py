@@ -48,6 +48,7 @@ CORS_ALLOWED_ORIGINS = list({
     # Admin app (Fexo-admin): local dev and its Vercel deployment.
     'http://localhost:3001',
     'https://fexo-admin.vercel.app',
+    'https://fexo-admin-prod.vercel.app',
 })
 
 # Base URL of the Next.js frontend — used to build links that point back
