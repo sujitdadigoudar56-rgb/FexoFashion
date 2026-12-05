@@ -6,10 +6,6 @@ from django.db import models
 from products.models import Product, ProductVariant
 
 
-FREE_SHIPPING_THRESHOLD = Decimal('2999.00')
-FLAT_SHIPPING_COST = Decimal('149.00')
-
-
 def compute_totals(items, coupon=None):
     """Subtotal/GST/shipping/discount/grand total for a set of cart items.
     Cart's properties use this for the whole cart; the bag page and
@@ -18,7 +14,7 @@ def compute_totals(items, coupon=None):
     subtotal = sum((item.line_total for item in items), Decimal('0.00'))
     gst_total = sum((item.gst_amount for item in items), Decimal('0.00'))
     discount = coupon.calculate_discount(subtotal) if coupon and coupon.is_valid and items else Decimal('0.00')
-    shipping = Decimal('0.00') if subtotal == 0 or subtotal >= FREE_SHIPPING_THRESHOLD else FLAT_SHIPPING_COST
+    shipping = Decimal('0.00')  # Shipping is free on every order.
     grand_total = subtotal + gst_total + shipping - discount
     return {
         'subtotal': subtotal,

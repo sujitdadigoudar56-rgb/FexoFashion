@@ -122,6 +122,6 @@ anything left with no image at all, so pages never break either way.
 
 - Payment method is Cash on Delivery only, as specified.
 - GST is configurable per-product (`gst_percent`, defaults to 5%).
-- Free shipping automatically applies above ₹2,999; otherwise a flat ₹149 fee.
+- Shipping is free on every order.
 - Emails (password reset, etc.) print to the console in development — check your terminal.
 - API auth is DRF Token authentication — the frontend sends `Authorization: Token <t>` (obtained from `POST /api/accounts/login/` or `/register/`), not session cookies. `SessionAuthentication` is also enabled for DRF's browsable API while developing.
