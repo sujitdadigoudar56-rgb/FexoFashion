@@ -18,7 +18,15 @@ class OrderItemSerializer(serializers.ModelSerializer):
         ]
 
     def get_product_image(self, obj):
-        image = obj.product.primary_image if obj.product else None
+        # Prefer a photo tinted for the colour actually ordered (snapshotted
+        # on the line itself), so order history doesn't show the product's
+        # default photo for a different colour.
+        image = None
+        if obj.product:
+            images = list(obj.product.images.all())
+            image = next((img for img in images if obj.color and img.color == obj.color), None)
+            if not image:
+                image = next((img for img in images if img.is_primary), None) or (images[0] if images else None)
         if not image or not image.image:
             return None
         url = image.image.url

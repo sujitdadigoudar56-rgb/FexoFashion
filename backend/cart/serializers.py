@@ -45,7 +45,9 @@ class CartItemProductSerializer(serializers.ModelSerializer):
         fields = ['id', 'name', 'slug', 'price', 'compare_at_price', 'primary_image']
 
     def get_primary_image(self, obj):
-        image = obj.primary_image
+        return self._image_url(obj.primary_image)
+
+    def _image_url(self, image):
         if not image:
             return None
         request = self.context.get('request')
@@ -63,6 +65,24 @@ class CartItemSerializer(serializers.ModelSerializer):
     class Meta:
         model = CartItem
         fields = ['id', 'product', 'variant', 'variant_size', 'variant_color', 'quantity', 'line_total', 'gst_amount']
+
+    def to_representation(self, instance):
+        # Swap in a photo tinted for this line's own variant colour (same
+        # rule ProductCard uses on the shop grid) — done here, rather than
+        # inside CartItemProductSerializer, because that nested serializer's
+        # to_representation only ever receives the Product, with no reliable
+        # way back to this specific CartItem when DRF renders the list (the
+        # child serializer is reused across every line, so self.parent.instance
+        # is stale). This method, by contrast, always gets the right instance.
+        data = super().to_representation(instance)
+        if instance.product:
+            images = list(instance.product.images.all())
+            color = instance.variant.color if instance.variant else None
+            image = next((img for img in images if color and img.color == color), None)
+            if not image:
+                image = next((img for img in images if img.is_primary), None) or (images[0] if images else None)
+            data['product']['primary_image'] = self.fields['product']._image_url(image)
+        return data
 
     def get_variant_size(self, obj):
         return obj.variant.size if obj.variant else None
